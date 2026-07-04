@@ -1,5 +1,6 @@
 ---
 name: creating-and-updating-prs
+license: MIT
 description: How to create and update pull requests with GitHub. Use when creating PRs, pushing changes, or monitoring PR checks.
 ---
 

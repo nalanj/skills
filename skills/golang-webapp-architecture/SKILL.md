@@ -1,5 +1,6 @@
 ---
 name: golang-webapp-architecture
+license: MIT
 description: How to structing code within a Golang web application. Use this when determining how to structure new code and where to put it.
 ---
 

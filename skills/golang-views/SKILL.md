@@ -1,5 +1,6 @@
 ---
 name: golang-views
+license: MIT
 description: Documents the views folder convention for this project. Use when creating or modifying views, templates, layouts, pages, or partials. Defines the hierarchy and file naming conventions.
 ---
 
