@@ -36,6 +36,44 @@ gh pr create --base main --head <branch-name> --title "<title>" --body-file /tmp
 - `--title` — PR title (Conventional Commits format recommended)
 - `--body` — PR description (supports markdown)
 
+### Update a PR
+
+After pushing changes to the branch, the PR updates automatically. If checks fail:
+
+1. Review the failure logs with `gh run view <run-id> --log`
+2. Fix the issues locally
+3. Commit and push the fixes
+4. Wait for checks to pass
+
+```bash
+# Push changes (from your feature branch)
+git add .
+git commit -m "fix: resolve issue"
+git push
+
+# Force push if needed (use with caution)
+git push --force-with-lease
+```
+
+### Edit a PR
+
+```bash
+# Update title and/or description
+gh pr edit <pr-number> --title "New Title" --body "New body text"
+
+# Add reviewers
+gh pr edit <pr-number> --add-reviewer username
+
+# Remove reviewers
+gh pr edit <pr-number> --remove-reviewer username
+
+# Add labels
+gh pr edit <pr-number> --add-label "bug"
+
+# Request review from a team
+gh pr edit <pr-number> --add-reviewer @org/team-name
+```
+
 ### Watch Checks
 
 ```bash
@@ -50,4 +88,23 @@ gh run view <run-id> --log
 
 # List recent workflow runs
 gh run list --limit 10
+```
+
+### Merge, Squash, or Close
+
+```bash
+# Merge a PR (merge commit)
+gh pr merge <pr-number>
+
+# Squash and merge (default if configured)
+gh pr merge <pr-number> --squash
+
+# Rebase and merge
+gh pr merge <pr-number> --rebase
+
+# Delete branch after merge
+gh pr merge <pr-number> --squash --delete-branch
+
+# Close a PR (without merging)
+gh pr close <pr-number>
 ```
