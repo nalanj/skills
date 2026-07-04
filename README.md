@@ -1,6 +1,6 @@
 # skills
 
-Skills for pi coding agent.
+If the intelligence is artificial, are the skills?
 
 ## Install
 
