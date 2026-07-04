@@ -90,21 +90,16 @@ gh run view <run-id> --log
 gh run list --limit 10
 ```
 
-### Merge, Squash, or Close
+### Squash and Merge
 
 ```bash
-# Merge a PR (merge commit)
-gh pr merge <pr-number>
-
-# Squash and merge (default if configured)
-gh pr merge <pr-number> --squash
-
-# Rebase and merge
-gh pr merge <pr-number> --rebase
-
-# Delete branch after merge
+# Squash and merge, then delete the branch
 gh pr merge <pr-number> --squash --delete-branch
+```
 
-# Close a PR (without merging)
+### Close a PR
+
+```bash
+# Close a PR without merging
 gh pr close <pr-number>
 ```
