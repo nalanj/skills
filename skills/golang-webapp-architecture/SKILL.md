@@ -33,9 +33,10 @@ Create folders only as needed, not upfront.
 │   │       └── [action].test.go
 │   └── http
 │       ├── views
-│       │   ├── layouts
-│       │   ├── pages
-│       │   └── partials
+│       │   ├── loader.go   # Template loading and rendering (RenderPage function)
+│       │   ├── layouts/
+│       │   ├── pages/
+│       │   └── partials/
 │       ├── middleware
 │       │   ├── [middleware].go
 │       │   └── [middleware].test.go
@@ -86,7 +87,9 @@ Request/response processing that wraps handlers (auth, logging, rate limiting, e
 
 ### internal/http/views
 
-HTML templates for server-rendered pages, using Go's `html/template`. Organized into layouts, pages, and partials.
+HTML templates for server-rendered pages, using Go's `html/template`. Organized into layouts, pages, and partials. All template files use the `.tmpl.html` extension.
+
+Template rendering is handled by `loader.go` via `views.RenderPage(layoutName, pageName, data)`.
 
 ### internal/utils
 
@@ -95,5 +98,22 @@ Generic utilities shared across layers (strings, dates, validation, etc.).
 ### internal/config
 
 Configuration loading and access. Centralize config so it can be passed to dependent layers.
+
+## Adding a New Page
+
+To add a new server-rendered page:
+
+1. **Create the handler** in `internal/http/handlers/[entity]/[action].go`
+2. **Call a command** from the handler to get the page data (no direct queries in handlers)
+3. **Render the page** using `views.RenderPage("layoutName", "pageName", data)` from `internal/http/views`
+4. **Create the layout** (if needed) in `internal/http/views/layouts/[name].tmpl.html`
+5. **Create the page template** in `internal/http/views/pages/[route].tmpl.html`
+6. **Extract reusable components** into `internal/http/views/partials/[component].tmpl.html`
+
+For detailed template conventions (naming, block usage, partial composition), see the [golang-views skill](#golang-views).
+
+## See Also
+
+- [golang-views](#golang-views) — Detailed template conventions for layouts, pages, and partials
 
 
