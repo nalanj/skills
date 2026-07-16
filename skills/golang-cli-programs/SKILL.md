@@ -1,15 +1,12 @@
 ---
 name: golang-cli-programs
 license: MIT
-description: How to structure code within a Golang CLI application using spf13/cobra and charmbracelet/fang. Use this when creating CLI programs or adding commands.
+description: How to structure code within a Golang CLI application. Use this when creating CLI programs or adding commands.
 ---
 
 # Golang CLI Program Architecture
 
-When building Golang CLI applications, follow these guidelines using [cobra][cobra] and [fang][fang].
-
-[cobra]: https://github.com/spf13/cobra
-[fang]: https://github.com/charmbracelet/fang
+When building Golang CLI applications, follow these guidelines.
 
 ## Folder and File Structure
 
