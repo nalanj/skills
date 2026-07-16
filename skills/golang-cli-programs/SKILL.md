@@ -12,11 +12,12 @@ When building Golang CLI applications, follow these guidelines.
 
 ```
 cmd
-├── root.go              # Root command, shared flags
-└── [entity]             # One folder per resource/entity
-    ├── create.go
-    ├── list.go
-    └── delete.go
+└── [cli-name]           # One folder per CLI tool
+    ├── main.go          # Entry point, wires commands and calls fang.Execute()
+    └── [entity]         # One folder per resource/entity
+        ├── create.go
+        ├── list.go
+        └── delete.go
 internal
 ├── operations/          # Core business logic (no cobra, no ui imports)
 │   ├── [entity]
@@ -24,21 +25,19 @@ internal
 │   │   ├── list.go
 │   │   └── delete.go
 │   └── errors.go        # Domain-specific errors
-main.go                  # Entry point, only calls fang.Execute()
 ```
 
 ## Dependency Rules
 
-- `cmd` can call `operations`
+- `cmd/[cli-name]/` can call `operations`
 - `operations` can call other `operations`
-- `main.go` can only call `cmd`
 - Nothing in `internal/` imports cobra, fang, or ui packages
 
 ## Layers
 
-### main.go
+### cmd/[cli-name]/main.go
 
-Application entry point. Minimal: wire up root command and call `fang.Execute()`.
+Application entry point. Minimal: wire up commands and call `fang.Execute()`.
 
 ```go
 package main
@@ -47,12 +46,17 @@ import (
     "context"
     "log"
 
-    "github.com/your/app/cmd"
+    "github.com/your/app/cmd/[cli-name]/entity"
     "github.com/charmbracelet/fang"
+    "github.com/spf13/cobra"
 )
 
 func main() {
-    root := cmd.Root()
+    root := &cobra.Command{
+        Use:   "[cli-name]",
+        Short: "Your CLI application",
+    }
+
     root.AddCommand(
         entity.CreateCmd(),
         entity.ListCmd(),
@@ -65,30 +69,7 @@ func main() {
 }
 ```
 
-### cmd/root.go
-
-Root command definition. Define shared flags here (verbose, output format, etc.).
-
-```go
-package cmd
-
-import "github.com/spf13/cobra"
-
-var verbose bool
-
-func Root() *cobra.Command {
-    cmd := &cobra.Command{
-        Use:   "app",
-        Short: "Your CLI application",
-    }
-
-    cmd.PersistentFlags().BoolVarP(&verbose, "verbose", "v", false, "verbose output")
-
-    return cmd
-}
-```
-
-### cmd/[entity]/[action].go
+### cmd/[cli-name]/[entity]/[action].go
 
 Thin wrappers around operations. Parse flags, call operation, return result. No business logic.
 
@@ -109,8 +90,8 @@ func CreateCmd() *cobra.Command {
     cmd := &cobra.Command{
         Use:     "create [flags] <target>",
         Short:   "Create a new entity",
-        Example: `  app create myresource --name "My Name"
-  app create myresource --dry-run`,
+        Example: `  [cli-name] create myresource --name "My Name"
+  [cli-name] create myresource --dry-run`,
         Args: cobra.ExactArgs(1),
         RunE: func(cmd *cobra.Command, args []string) error {
             result, err := operations.Create(cmd.Context(), operations.CreateInput{
@@ -230,6 +211,6 @@ root.AddCommand(create)
 ## Adding a New Command
 
 1. **Create operation** in `internal/operations/[entity]/[action].go`
-2. **Create command** in `cmd/[entity]/[action].go` as thin wrapper
-3. **Register** in `main.go`
+2. **Create command** in `cmd/[cli-name]/[entity]/[action].go` as thin wrapper
+3. **Register** in `cmd/[cli-name]/main.go`
 4. **Add examples** to command's `Example` field
