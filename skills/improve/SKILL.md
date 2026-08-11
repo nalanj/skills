@@ -50,4 +50,8 @@ Each task file should also end with a set of completion criteria for the task. C
 
 It's OK to note that some completion criteria need to be completed by a human. Most tasks will include "Human: Code review" as a completion critera.
 
-When a migration is built, it should almost always be a free-standing task and not combined with other work. It's almost always safer to ship migrations on their own than combined with code depending on the migration. 
+When a migration is built, it should almost always be a free-standing task and not combined with other work. It's almost always safer to ship migrations on their own than combined with code depending on the migration.
+
+## Task Ordering
+
+Tasks should be ordered so that dependent steps follow the steps they depend on. Migrations are almost always going to happen first in a list of tasks, before any code that depends on them. If task B requires something from task A, task A should be listed first. 
