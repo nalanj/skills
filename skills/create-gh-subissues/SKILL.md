@@ -174,17 +174,15 @@ gh api graphql -f query='
 
 You should see all sub-issues listed under the parent.
 
-## Step 6: Update Parent Issue (Optional)
+## Step 6: Update Parent Issue (Usually Skip)
 
-If the parent issue has a checklist or description that mentions the sub-issues, update it to link to them:
+GitHub renders the sub-issue list on the parent automatically, so duplicating it in the body goes stale.
+Only touch the parent body if it has an existing checklist or plan section that is now wrong - replace it
+with a line pointing at the sub-issues rather than re-listing them:
 
 ```bash
-gh issue edit <PARENT_NUMBER> --body "## Sub-issues
-- #123: Title
-- #124: Title"
+gh issue edit <PARENT_NUMBER> --body "...planned as sub-issues, listed below..."
 ```
-
-This is optional but helpful for navigation.
 
 ## Summary Checklist
 
