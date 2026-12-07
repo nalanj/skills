@@ -1,6 +1,6 @@
 # skills
 
-If the intelligence is artificial, are the skills?
+These are my skills. They're not really meant for others to use, but maybe someone will find them useful.
 
 ## Install
 
