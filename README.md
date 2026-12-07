@@ -17,5 +17,6 @@ gh skill install nalanj/skills
 - [golang-dependency-injection](skills/golang-dependency-injection/SKILL.md) — Dependency injection patterns in Go (operation types, mockable deps)
 - [golang-views](skills/golang-views/SKILL.md) — Views folder convention for templates, layouts, pages, and partials
 - [golang-webapp-architecture](skills/golang-webapp-architecture/SKILL.md) — How to structure code within a Golang web application
+- [implement](skills/implement/SKILL.md) — Implement a GitHub issue as a PR, in its own git worktree
 - [understanding](skills/understanding/SKILL.md) — Reach shared understanding of an unclear topic by asking one question at a time, as a decision tree
 - [understanding-features](skills/understanding-features/SKILL.md) — Turn a feature issue into the full user-experience picture, using the understanding method
