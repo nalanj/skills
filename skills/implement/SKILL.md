@@ -27,12 +27,10 @@ Work in a worktree so the main checkout stays usable and abandoned attempts cost
 
 ```bash
 git fetch origin
-wt switch --create feat/<issue-slug> -b origin/main
-wt list   # the created path, e.g. ~/.worktrees/known/feat-issue-slug
+wt switch --create feat/<issue-slug> -b origin/main   # prints the worktree path
 ```
 
-`wt` cannot cd your shell from inside a tool call, so read the path from its output and `cd` there
-yourself, staying in that directory for the rest of the session.
+`wt` cannot cd your shell from inside a tool call, so `cd` to the path it prints and stay there.
 
 Build it as the issue describes it, not as you would have written it: follow the conventions in the
 surrounding code and any skill for that stack, keep commits small and reviewable, and run the
@@ -43,4 +41,6 @@ Then open the PR with [creating-and-updating-prs](../creating-and-updating-prs/S
 branch/push/`gh pr create`/check-watching mechanics. Link it with `Closes #<n>`, describe the
 user-visible result rather than the diff, and note what you assumed. Watch the checks until green.
 When review comes back, the worktree is still there: `gh pr comment` replies, push fixes to the same
-branch, and `wt remove` once the PR merges.
+branch, and `wt remove <branch>` once the PR merges - it deletes the worktree always, and the branch only
+if it is merged (`wt remove -D` to force), so `git fetch --prune` first if the merge happened on GitHub and
+your local ref does not know about it yet.
